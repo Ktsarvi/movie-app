@@ -1,4 +1,3 @@
-import React from "react";
 import "../css/MovieCard.css";
 import { useMovieContext } from "../contexts/MovieContext";
 
@@ -21,7 +20,7 @@ function MovieCard({ movie }) {
         />
         <div className="movie-overlay">
           <button
-            className={`favourite-btn ${favorite ? "active" : ""}`}
+            className={`favorite-btn ${favorite ? "active" : ""}`}
             onClick={onFavoriteClick}
           >
             ♥

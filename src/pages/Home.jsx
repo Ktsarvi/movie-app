@@ -7,7 +7,7 @@ function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [movies, setMovies] = useState([]);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadPopularMovies = async () => {
@@ -26,7 +26,7 @@ function Home() {
 
   const handleSearch = async (e) => {
     e.preventDefault();
-    if (searchQuery.trim()) return;
+    if (!searchQuery.trim()) return;
     if (loading) return;
 
     setLoading(true);
@@ -63,12 +63,9 @@ function Home() {
         <div className="loading">Loading...</div>
       ) : (
         <div className="movies-grid">
-          {movies.map(
-            (movie) =>
-              movie.title.toLowerCase().includes(searchQuery.toLowerCase()) && (
-                <MovieCard key={movie.id} movie={movie} />
-              )
-          )}
+          {movies.map((movie) => (
+            <MovieCard movie={movie} key={movie.id} />
+          ))}
         </div>
       )}
     </div>
